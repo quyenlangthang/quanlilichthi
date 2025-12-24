@@ -1,0 +1,64 @@
+===============================================================
+HƯỚNG DẪN CÀI ĐẶT VÀ CHẠY DỰ ÁN (FULL GUIDE)
+===============================================================
+
+Lưu ý: Để chạy dự án này, máy tính cần cài sẵn:
+1. Python (phiên bản 3.9 trở lên).
+2. Node.js (phiên bản 16 trở lên).
+
+---------------------------------------------------------------
+PHẦN 1: CÀI ĐẶT & CHẠY BACKEND (SERVER)
+---------------------------------------------------------------
+Bước 1: Mở Terminal (CMD hoặc PowerShell), trỏ đến thư mục 'backend'.
+   > cd backend
+
+Bước 2: Tạo môi trường ảo (Virtual Environment) để tránh xung đột thư viện.
+   > python -m venv venv
+
+Bước 3: Kích hoạt môi trường ảo.
+   - Nếu dùng Windows (Command Prompt):
+     > venv\Scripts\activate
+   - Nếu dùng Windows (PowerShell):
+     > .\venv\Scripts\Activate.ps1
+   - Nếu dùng MacOS / Linux:
+     > source venv/bin/activate
+
+   (Khi kích hoạt thành công, bạn sẽ thấy chữ (venv) ở đầu dòng lệnh).
+
+Bước 4: Cài đặt các thư viện cần thiết.
+   > pip install fastapi "uvicorn[standard]" sqlalchemy pydantic python-multipart
+
+Bước 5: Khởi chạy Server.
+   > uvicorn app.main:app --reload
+
+   --> Khi thấy dòng "Application startup complete", Server đã chạy tại: http://127.0.0.1:8000
+
+---------------------------------------------------------------
+PHẦN 2: CÀI ĐẶT & CHẠY FRONTEND (GIAO DIỆN)
+---------------------------------------------------------------
+(Giữ nguyên cửa sổ Backend, mở thêm một cửa sổ Terminal MỚI)
+
+Bước 1: Trỏ đến thư mục 'frontend'.
+   > cd frontend
+
+Bước 2: Cài đặt các thư viện Javascript (Chỉ cần làm lần đầu).
+   > npm install
+
+Bước 3: Khởi chạy giao diện web.
+   > npm run dev
+
+   --> Web sẽ chạy tại địa chỉ: http://localhost:5173
+
+---------------------------------------------------------------
+PHẦN 3: CÁCH SỬ DỤNG
+---------------------------------------------------------------
+1. Mở trình duyệt (Chrome/Edge) và truy cập: http://localhost:5173
+2. Hệ thống đã tích hợp sẵn:
+   - Quản lý Học Viên (Thêm/Xem danh sách).
+   - Quản lý Học Phần (Tự động tạo dữ liệu mẫu nếu danh sách trống).
+   - Quản lý Lịch Thi.
+   - Quản lý Nhập Điểm.
+
+LƯU Ý:
+- Toàn bộ dữ liệu được lưu tại file "backend/sql_app.db".
+- Nếu muốn reset dữ liệu về ban đầu: Tắt server -> Xóa file "sql_app.db" -> Chạy lại server.
